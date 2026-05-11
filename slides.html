@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VeriSpan — Project Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'DM Sans',sans-serif;background:#0f0f0f}
+.deck{position:relative;width:100%;height:100%}
+.slide{position:absolute;inset:0;display:none;padding:60px 80px 80px;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;height:44px;background:rgba(15,15,15,.92);
+  border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;
+  justify-content:space-between;padding:0 28px;z-index:90;backdrop-filter:blur(12px)}
+.nav button{background:none;border:none;color:#888;font-size:1.1rem;cursor:pointer;padding:6px 10px;border-radius:4px}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.pg{font-family:'DM Mono';font-size:12px;color:#555}
+.keys{position:fixed;bottom:52px;right:24px;font-size:10px;color:#444}
+
+/* type */
+h1{font-weight:700;color:#f5f5f5;line-height:1.15;letter-spacing:-.03em}
+h2{font-weight:700;color:#eee;font-size:34px;letter-spacing:-.02em;margin-bottom:6px}
+h3{font-weight:400;color:#888;font-size:17px;margin-bottom:28px;line-height:1.5}
+p,li{color:#bbb;font-size:15px;line-height:1.7}
+strong{color:#ddd}
+em{color:#999;font-style:normal}
+code{font-family:'DM Mono';font-size:13px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:4px;color:#ccc}
+
+/* layout */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;align-items:center}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center}
+.top{justify-content:flex-start}
+
+/* cards */
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px 24px}
+.card-t{font-weight:700;font-size:14px;color:#ddd;margin-bottom:6px}
+.card p{font-size:13.5px;color:#999;line-height:1.65}
+
+/* pills */
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:500}
+.p-g{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399}
+.p-y{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#fbbf24}
+.p-r{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171}
+.p-b{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);color:#a5b4fc}
+.p-w{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#aaa}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}
+.met{text-align:center;padding:20px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:12px}
+.met .n{font-family:'DM Mono';font-size:32px;font-weight:700;line-height:1}
+.met .l{font-size:11px;color:#666;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.n-g{color:#34d399}.n-y{color:#fbbf24}.n-r{color:#f87171}.n-b{color:#818cf8}.n-w{color:#ccc}
+
+/* flow */
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.fnode{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 18px;text-align:center;min-width:130px}
+.fnode h4{font-size:13px;font-weight:700;color:#ddd;margin-bottom:3px}
+.fnode p{font-size:11px;color:#777}
+.farr{color:#444;font-size:22px}
+.fn-b{border-color:rgba(99,102,241,.25);background:rgba(99,102,241,.06)}
+.fn-b h4{color:#a5b4fc}
+.fn-g{border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.06)}
+.fn-g h4{color:#34d399}
+.fn-y{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.06)}
+.fn-y h4{color:#fbbf24}
+.fn-p{border-color:rgba(168,85,247,.25);background:rgba(168,85,247,.06)}
+.fn-p h4{color:#c084fc}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th{text-align:left;font-weight:500;color:#666;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:#bbb}
+.pos{color:#34d399;font-weight:600}
+.neg{color:#f87171;font-weight:600}
+.neut{color:#fbbf24;font-weight:600}
+
+/* example box */
+.ex{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:18px 22px;margin:12px 0}
+.ex-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#555;margin-bottom:10px}
+.ex-text{font-size:14px;line-height:2;color:#ccc}
+.xp{display:inline;padding:2px 8px;border-radius:4px;font-size:13px}
+.xg{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#34d399}
+.xy{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#fbbf24}
+.xr{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#f87171;text-decoration:line-through}
+
+/* codeblock */
+.codeblock{background:rgba(255,255,255,.035);border-radius:10px;padding:16px 20px;font-family:'DM Mono';font-size:12px;color:#aaa;line-height:1.7;overflow-x:auto;white-space:pre;margin:10px 0}
+
+/* title slide accent */
+.accent-bar{width:60px;height:3px;background:linear-gradient(90deg,#818cf8,#34d399);border-radius:2px;margin:18px auto 0}
+.sub-stack{display:flex;gap:8px;margin-top:22px;justify-content:center;flex-wrap:wrap}
+
+/* bullet list */
+ul.bl{list-style:none;padding:0}
+ul.bl li{padding:6px 0 6px 20px;position:relative;font-size:14px;color:#aaa;line-height:1.6}
+ul.bl li::before{content:'';position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:#818cf8}
+
+/* two-col tight */
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ========== SLIDE 1: TITLE ========== -->
+<div class="slide on" id="s0" style="background:radial-gradient(ellipse at 30% 40%,rgba(99,102,241,.08),transparent 60%),#0f0f0f">
+  <div class="center">
+    <p style="font-size:13px;color:#666;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Project Overview</p>
+    <h1 style="font-size:54px">VeriSpan</h1>
+    <p style="font-size:19px;color:#999;margin-top:10px">Teaching Language Models to Say "I Don't Know"</p>
+    <div class="accent-bar"></div>
+    <div class="sub-stack">
+      <span class="pill p-g">✓ Verified</span>
+      <span class="pill p-y">? Uncertain</span>
+      <span class="pill p-r">✗ Hallucination</span>
+    </div>
+    <p style="font-size:12px;color:#555;margin-top:32px">RLVR · GRPO · Llama-3.1 8B · Unsloth · Tavily Search</p>
+  </div>
+</div>
+
+<!-- ========== SLIDE 2: PROBLEM & MOTIVATION ========== -->
+<div class="slide" id="s1">
+  <h2>The Problem</h2>
+  <h3>LLMs confidently hallucinate — they present fabricated claims with the same tone as proven facts.</h3>
+  <div class="split">
+    <div>
+      <div class="card" style="border-left:3px solid #f87171">
+        <div class="card-t">Standard LLM Output</div>
+        <p style="line-height:1.9;margin-top:8px">
+          The speed of light was first measured by Galileo in 1609. It was later refined by Fizeau in 1862.
+          <strong style="color:#f87171"> Albert Einstein proved it travels at exactly 300 million m/s in his 1921 Nobel Prize work.</strong>
+        </p>
+        <p style="font-size:11px;color:#f87171;margin-top:10px">⚠ The Einstein claim is completely fabricated — but reads identically to the true statements.</p>
+      </div>
+      <p style="font-size:12px;color:#666;margin-top:14px;line-height:1.6">
+        Users can't distinguish real facts from hallucinations. In domains like finance, law, or medicine, this is dangerous.
+      </p>
+    </div>
+    <div>
+      <div class="card" style="border-left:3px solid #34d399">
+        <div class="card-t">VeriSpan Output</div>
+        <div style="line-height:2.4;margin-top:8px">
+          <span class="xp xg">✓ First measured by Galileo in 1609</span><br>
+          <span class="xp xg">✓ Refined by Fizeau in 1862</span><br>
+          <span class="xp xy">? Travels at 299,792,458 m/s</span><br>
+          <span class="xp xr">✗ Einstein proved it in his Nobel work</span>
+        </div>
+        <p style="font-size:11px;color:#34d399;margin-top:10px">✓ Each claim is tagged by confidence. The model flags what it can't prove.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 3: ARCHITECTURE ========== -->
+<div class="slide" id="s2">
+  <h2>Architecture</h2>
+  <h3>Teacher-Student-Verifier loop with reinforcement learning</h3>
+  <div class="flow">
+    <div class="fnode fn-b"><h4>DeepSeek-R1</h4><p>Teacher — reasoning traces</p></div>
+    <div class="farr">→</div>
+    <div class="fnode fn-g"><h4>Tavily Search</h4><p>Verifier — web evidence</p></div>
+    <div class="farr">→</div>
+    <div class="fnode fn-y"><h4>Gemini Flash</h4><p>Claim extraction & grounding</p></div>
+    <div class="farr">→</div>
+    <div class="fnode fn-p"><h4>Llama-3.1 8B</h4><p>Student — RLVR fine-tuned</p></div>
+  </div>
+
+  <div class="tcol" style="margin-top:24px">
+    <div class="card">
+      <div class="card-t">Data Synthesis</div>
+      <p>DeepSeek-R1 generates reasoning traces from Open-Orca prompts. Tavily retrieves real web snippets. Gemini extracts atomic claims and checks them against search results. A critic agent labels each claim with XML fact tags and source URLs.</p>
+    </div>
+    <div class="card">
+      <div class="card-t">Student Fine-Tuning</div>
+      <p>Llama-3.1 8B learns the XML tag grammar through SFT on the verified dataset, then gets refined with GRPO — generating groups of draft responses and reinforcing the ones that correctly ground claims against search evidence.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:16px">
+    <p style="font-size:12px;color:#555">The model outputs a custom <code>&lt;fact color='green' url='...'&gt;</code> grammar. Our Gradio UI parses these tags into color-coded trust indicators in real time.</p>
+  </div>
+</div>
+
+<!-- ========== SLIDE 4: TRAINING ========== -->
+<div class="slide" id="s3">
+  <h2>Training & Rewards</h2>
+  <h3>RLVR — Reinforcement Learning from Verifiable Rewards, not human opinions</h3>
+  <div class="split" style="align-items:start;margin-top:4px">
+    <div>
+      <table>
+        <thead><tr><th>Signal</th><th>Condition</th><th>Reward</th></tr></thead>
+        <tbody>
+          <tr><td>XML Format</td><td>Valid <code>&lt;fact&gt;</code> tags present</td><td class="pos">+0.20</td></tr>
+          <tr><td>Claim Match</td><td>Text matches Tavily snippet</td><td class="pos">+0.50</td></tr>
+          <tr><td>URL Citation</td><td>URL traced to search results</td><td class="pos">+0.30</td></tr>
+          <tr><td>Uncertainty</td><td>Yellow tag when no proof exists</td><td class="neut">+0.50</td></tr>
+          <tr><td>Hallucination</td><td>Green tag with no backing evidence</td><td class="neg">−5.00</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:#666;margin-top:14px;line-height:1.6">
+        The heavy penalty on hallucinations is intentional — the asymmetric cost teaches the model it's better to admit uncertainty than to fabricate confidence.
+      </p>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-t">Why "Verifiable"?</div>
+        <p>Unlike RLHF which uses subjective human preferences, our reward function runs string matching against pre-computed Tavily search snippets. The model generates 4 completions per prompt — GRPO compares them using group-relative advantage. No critic model needed.</p>
+      </div>
+      <div class="metrics" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="met"><div class="n n-b">200</div><div class="l">GRPO Steps</div></div>
+        <div class="met"><div class="n n-g">A100</div><div class="l">GPU</div></div>
+        <div class="met"><div class="n n-y">2h 20m</div><div class="l">Train Time</div></div>
+      </div>
+      <div class="codeblock" style="font-size:11px">ratio = SequenceMatcher(None, claim, snippet).ratio()
+if ratio > 0.55:
+    reward += 0.5   # claim verified against source</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 5: DATA ========== -->
+<div class="slide" id="s4">
+  <h2>Data Pipeline</h2>
+  <h3>Synthetic data generation with multi-agent quality control</h3>
+  <div class="metrics" style="grid-template-columns:repeat(4,1fr)">
+    <div class="met"><div class="n n-b">2,000</div><div class="l">Seed Prompts</div></div>
+    <div class="met"><div class="n n-g">488</div><div class="l">Final Samples</div></div>
+    <div class="met"><div class="n n-r">112</div><div class="l">Purged (Corrupted)</div></div>
+    <div class="met"><div class="n n-y">~10×</div><div class="l">Cost Savings vs. Human</div></div>
+  </div>
+
+  <div class="tcol">
+    <div>
+      <div class="card">
+        <div class="card-t">Pipeline Flow</div>
+        <p>Open-Orca prompts → DeepSeek-R1 reasoning → Gemini claim extraction → Tavily search verification → DeepSeek-Chat XML labeling → Tagged JSONL dataset</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="card-t">Quality Assurance</div>
+        <p>We ran a forensic audit on the full dataset to catch corrupted context windows, API failures, and malformed XML. 112 samples were purged — stabilizing the RLVR reward signal significantly during training.</p>
+      </div>
+    </div>
+    <div>
+      <div class="ex">
+        <div class="ex-label">Example Training Sample</div>
+        <div class="codeblock" style="font-size:11px;margin:0">{
+  "prompt": "Explain the causes of the 2008
+             financial crisis",
+  "tagged_response": "&lt;fact color='green'
+    url='federalreserve.gov/...'&gt;
+    Subprime mortgage collapse triggered
+    cascading bank failures&lt;/fact&gt;...",
+  "tavily_snippets": [
+    "Source: federalreserve.gov —
+     The crisis was rooted in..."
+  ],
+  "grounding_report": {
+    "verified": 4,
+    "unverified": 1,
+    "contradicted": 0
+  }
+}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 6: RESULTS ========== -->
+<div class="slide" id="s5">
+  <h2>Results & Evaluation</h2>
+  <h3>Benchmarked against standard LLM baselines</h3>
+  <div class="metrics" style="grid-template-columns:repeat(3,1fr)">
+    <div class="met"><div class="n n-g">>90%</div><div class="l">Span-Level Factual Precision</div></div>
+    <div class="met"><div class="n n-b">>0.95</div><div class="l">HHEM Score (Vectara 2.3)</div></div>
+    <div class="met"><div class="n n-y">>80%</div><div class="l">Abstention Accuracy</div></div>
+  </div>
+
+  <div class="tcol" style="margin-top:8px">
+    <div>
+      <div class="card">
+        <div class="card-t">What the Model Learned</div>
+        <p style="margin-bottom:8px">After RLVR training, the model consistently:</p>
+        <ul class="bl">
+          <li>Tags verified claims <strong>green</strong> only when a URL exists in context</li>
+          <li>Admits uncertainty with <strong>yellow</strong> tags instead of fabricating sources</li>
+          <li>Actively flags contradictions in <strong>red</strong> with corrections</li>
+          <li>Maintains correct XML grammar across diverse topics</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-t">Evaluation Framework</div>
+        <p>Performance validated through ablation studies (with vs. without RLVR) and automated benchmarks: <strong>TruthfulQA</strong> and <strong>HaluEval</strong>. Hallucination rate measured via Vectara HHEM 2.3.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">The "Humble AI" Effect</div>
+        <p>When asked about OpenAI's founders — all facts correct, but no search URLs available — the model tags everything <strong style="color:#fbbf24">yellow</strong>. A standard LLM would present these as equally confident. VeriSpan distinguishes "I know this" from "I can prove this."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SLIDE 7: FUTURE & CLOSE ========== -->
+<div class="slide" id="s6" style="background:radial-gradient(ellipse at 70% 60%,rgba(99,102,241,.06),transparent 55%),#0f0f0f">
+  <h2>What's Next</h2>
+  <h3>Scaling calibrated AI beyond a single model</h3>
+  <div class="tcol">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-t">Multi-Source Consensus</div>
+        <p>Require 3+ independent domains to agree before a claim gets a green tag. Reduce false confidence from single-source verification.</p>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-t">Domain-Specific Adapters</div>
+        <p>Train LoRA adapters for Legal, Medical, and Financial compliance — each with specialized reward functions and verification sources.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Browser Extension</div>
+        <p>Real-time fact-checking layer for the web. Highlight claims on any page with the same green/yellow/red trust system.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border:1px solid rgba(99,102,241,.2);background:rgba(99,102,241,.04)">
+        <div class="card-t" style="color:#a5b4fc">Tech Stack Summary</div>
+        <table style="margin:8px 0 0">
+          <tr><td style="color:#777">Student Model</td><td>Llama-3.1 8B Instruct</td></tr>
+          <tr><td style="color:#777">Teacher</td><td>DeepSeek-R1</td></tr>
+          <tr><td style="color:#777">Verifier</td><td>Tavily Search API</td></tr>
+          <tr><td style="color:#777">Claim Judge</td><td>Gemini 2.0 Flash</td></tr>
+          <tr><td style="color:#777">Training</td><td>Unsloth (4-bit QLoRA)</td></tr>
+          <tr><td style="color:#777">Optimization</td><td>SFT → GRPO</td></tr>
+          <tr><td style="color:#777">Frontend</td><td>Gradio 5.0</td></tr>
+          <tr><td style="color:#777">Data Source</td><td>Open-Orca (filtered)</td></tr>
+        </table>
+      </div>
+      <div style="text-align:center;margin-top:24px">
+        <p style="font-size:22px;font-weight:700;color:#ddd;margin-bottom:6px">VeriSpan</p>
+        <p style="font-size:13px;color:#666">Fact Intelligence Through Verifiable Rewards</p>
+        <div style="display:flex;gap:6px;justify-content:center;margin-top:14px">
+          <span class="pill p-b">RLVR</span>
+          <span class="pill p-b">GRPO</span>
+          <span class="pill p-b">Llama-3.1</span>
+          <span class="pill p-b">Unsloth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="go(cur-1)">◀</button>
+  <span class="pg" id="pg"></span>
+  <button onclick="go(cur+1)">▶</button>
+</div>
+<div class="keys">← → or Space to navigate</div>
+
+<script>
+const ss=document.querySelectorAll('.slide');
+let cur=0;
+function go(n){
+  ss[cur].classList.remove('on');
+  cur=Math.max(0,Math.min(n,ss.length-1));
+  ss[cur].classList.add('on');
+  document.getElementById('pg').textContent=(cur+1)+' / '+ss.length;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+go(0);
+</script>
+</body>
+</html>

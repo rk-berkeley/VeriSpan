@@ -1,0 +1,33 @@
+# Secrets — never commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv_pkgs/
+venv/
+.venv/
+
+# Model weights & checkpoints
+models/
+checkpoints/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training logs
+wandb/
+logs/*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Export scripts (optional utility, not core code)
+export_pdf.py
+VeriSpan_Summary.pdf

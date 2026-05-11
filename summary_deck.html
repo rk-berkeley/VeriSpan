@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VeriSpan</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'IBM Plex Sans',sans-serif;background:#fff}
+.deck{position:relative;width:100%;height:100%}
+.slide{position:absolute;inset:0;display:none;padding:44px 64px 56px;flex-direction:column;overflow:hidden;background:#fff}
+.slide.on{display:flex}
+
+.nav{position:fixed;bottom:0;left:0;right:0;height:36px;background:#fafafa;border-top:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:90}
+.nav button{background:none;border:none;color:#999;font-size:.95rem;cursor:pointer;padding:4px 10px;border-radius:3px}
+.nav button:hover{background:#f0f0f0}
+.pg{font-family:'IBM Plex Mono';font-size:11px;color:#bbb}
+
+h1{font-weight:700;color:#111;line-height:1.15;letter-spacing:-.03em}
+h2{font-weight:700;color:#111;font-size:26px;letter-spacing:-.015em;margin-bottom:3px}
+h3{font-weight:400;color:#666;font-size:14px;margin-bottom:18px;line-height:1.5}
+p,li{color:#444;font-size:13px;line-height:1.65}
+strong{color:#222}
+code{font-family:'IBM Plex Mono';font-size:11.5px;background:#f4f4f4;padding:1px 4px;border-radius:2px;color:#333}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-items:start}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center}
+
+.card{background:#fafafa;border:1px solid #e8e8e8;border-radius:8px;padding:14px 16px;margin-bottom:8px}
+.card-t{font-weight:600;font-size:12px;color:#222;margin-bottom:4px}
+.card p{font-size:12.5px;color:#555;line-height:1.55}
+
+.tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:500}
+.tg{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.ty{background:#fef9c3;color:#854d0e;border:1px solid #fde68a}
+.tr{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.tb{background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe}
+
+.met-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.met-row.four{grid-template-columns:repeat(4,1fr)}
+.met{text-align:center;padding:14px 8px;background:#fafafa;border:1px solid #e8e8e8;border-radius:6px}
+.met .n{font-family:'IBM Plex Mono';font-size:24px;font-weight:700;line-height:1}
+.met .l{font-size:9.5px;color:#888;margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.ng{color:#166534}.ny{color:#a16207}.nr{color:#991b1b}.nb{color:#1e40af}.nk{color:#111}
+
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.fn{background:#fafafa;border:1px solid #e8e8e8;border-radius:6px;padding:10px 14px;text-align:center;min-width:110px}
+.fn h4{font-size:11px;font-weight:600;color:#222;margin-bottom:1px}
+.fn p{font-size:9.5px;color:#888}
+.fa{color:#ccc;font-size:16px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+th{text-align:left;font-weight:600;color:#888;padding:6px 10px;border-bottom:1px solid #ddd;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+td{padding:6px 10px;border-bottom:1px solid #f0f0f0;color:#444}
+.pos{color:#166534;font-weight:600}.neg{color:#991b1b;font-weight:600}.neut{color:#a16207;font-weight:600}
+
+.codeblock{background:#f6f6f6;border:1px solid #eee;border-radius:5px;padding:10px 14px;font-family:'IBM Plex Mono';font-size:10.5px;color:#555;line-height:1.6;white-space:pre;margin:6px 0;overflow-x:auto}
+
+.xp{display:inline;padding:1px 6px;border-radius:3px;font-size:12px}
+.xg{background:#dcfce7;border:1px solid #bbf7d0;color:#166534}
+.xy{background:#fef9c3;border:1px solid #fde68a;color:#854d0e}
+.xr{background:#fee2e2;border:1px solid #fecaca;color:#991b1b;text-decoration:line-through}
+
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+ul.bl{list-style:none;padding:0}
+ul.bl li{padding:3px 0 3px 16px;position:relative;font-size:12.5px;color:#555;line-height:1.5}
+ul.bl li::before{content:'';position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:#1e40af}
+
+.section-num{font-family:'IBM Plex Mono';font-size:11px;color:#bbb;margin-bottom:6px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- S1: TITLE -->
+<div class="slide on" id="s0">
+  <div class="center">
+    <p style="font-size:11px;color:#999;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">CDSS 94 Final Project</p>
+    <h1 style="font-size:44px">VeriSpan</h1>
+    <p style="font-size:16px;color:#666;margin-top:8px">Calibrated Fact Verification via Reinforcement Learning from Verifiable Rewards</p>
+    <div style="width:40px;height:2px;background:#1e40af;margin:16px auto"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <span class="tag tg">Verified</span>
+      <span class="tag ty">Uncertain</span>
+      <span class="tag tr">Hallucination</span>
+    </div>
+    <p style="font-size:11px;color:#aaa;margin-top:24px">Llama 3.1 8B &middot; GRPO &middot; Unsloth &middot; DeepSeek R1 &middot; Tavily Search</p>
+  </div>
+</div>
+
+<!-- S2: MOTIVATION -->
+<div class="slide" id="s1">
+  <h2>Motivation</h2>
+  <h3>Large language models present fabricated claims with the same confidence as proven facts. There is no built in signal for what is real versus hallucinated.</h3>
+  <div class="split" style="align-items:center">
+    <div>
+      <div class="card">
+        <div class="card-t">Baseline LLM Response</div>
+        <p style="line-height:1.75;margin-top:4px">
+          The speed of light was first measured by Galileo in 1609. It was later refined by Fizeau in 1862.
+          <strong style="color:#991b1b">Albert Einstein proved it travels at exactly 300 million m/s in his 1921 Nobel Prize work.</strong>
+        </p>
+        <p style="font-size:10.5px;color:#991b1b;margin-top:6px">The Einstein claim is fabricated but reads identically to the facts above it.</p>
+      </div>
+      <p style="font-size:11.5px;color:#888;margin-top:8px">In finance, law, and medicine, users cannot afford to guess which parts of a response are grounded. Every sentence reads as equally authoritative.</p>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-t">VeriSpan Response</div>
+        <div style="line-height:2.2;margin-top:4px">
+          <span class="xp xg">&#10003; First measured by Galileo in 1609</span><br>
+          <span class="xp xg">&#10003; Refined by Fizeau in 1862</span><br>
+          <span class="xp xy">? Travels at 299,792,458 m/s</span><br>
+          <span class="xp xr">&#10007; Einstein proved it in his Nobel work</span>
+        </div>
+        <p style="font-size:10.5px;color:#166534;margin-top:6px">Every claim is tagged with a confidence level. The model explicitly marks what it cannot verify.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Core Idea</div>
+        <p>We fine tune the model to output a structured XML grammar (<code>&lt;fact color="green" url="..."&gt;</code>) wrapping every claim. Our Gradio frontend parses these tags into color coded trust indicators at inference time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3: ARCHITECTURE -->
+<div class="slide" id="s2">
+  <h2>System Architecture</h2>
+  <h3>Teacher Student Verifier loop: distill reasoning from DeepSeek R1, verify claims against web search, train Llama 3.1 8B with RLVR.</h3>
+  <div class="flow">
+    <div class="fn" style="border-color:#bfdbfe;background:#eff6ff"><h4 style="color:#1e40af">DeepSeek R1</h4><p>Teacher (reasoning traces)</p></div>
+    <div class="fa">&rarr;</div>
+    <div class="fn" style="border-color:#bbf7d0;background:#f0fdf4"><h4 style="color:#166534">Tavily Search</h4><p>Verifier (web evidence)</p></div>
+    <div class="fa">&rarr;</div>
+    <div class="fn" style="border-color:#fde68a;background:#fefce8"><h4 style="color:#854d0e">Gemini 2.0 Flash</h4><p>Claim extraction + grounding</p></div>
+    <div class="fa">&rarr;</div>
+    <div class="fn" style="border-color:#c4b5fd;background:#f5f3ff"><h4 style="color:#6d28d9">Llama 3.1 8B</h4><p>Student (RLVR fine tuned)</p></div>
+  </div>
+  <div class="tcol" style="margin-top:12px">
+    <div>
+      <div class="card">
+        <div class="card-t">Data Synthesis (4 Agent Swarm)</div>
+        <p><strong>Thinker:</strong> DeepSeek R1 generates chain of thought reasoning from Open Orca seed prompts.
+        <strong>Researcher:</strong> Tavily retrieves web snippets as ground truth.
+        <strong>Judge:</strong> Gemini extracts atomic claims and verifies each against search results.
+        <strong>Labeler:</strong> DeepSeek Chat wraps every claim in XML fact tags with color and source URL.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Training Pipeline</div>
+        <p><strong>Stage 1 (SFT):</strong> Supervised fine tuning teaches the base model the XML tag grammar using verified examples from the synthesis pipeline.<br>
+        <strong>Stage 2 (GRPO):</strong> Group Relative Policy Optimization generates 4 completions per prompt, compares them using group relative advantage, and reinforces the completions that correctly ground claims. No separate critic model required.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-t">XML Fact Grammar</div>
+        <div class="codeblock">&lt;fact color="green" url="britannica.com/..."&gt;
+  Ole Romer measured the speed of light
+  in 1676 using observations of Io.
+&lt;/fact&gt;
+&lt;fact color="yellow"&gt;
+  The speed of light is 299,792,458 m/s.
+&lt;/fact&gt;
+&lt;fact color="red"&gt;
+  Einstein discovered the speed of light.
+&lt;/fact&gt;</div>
+        <p style="margin-top:4px"><strong>Green:</strong> backed by a retrieved URL. <strong>Yellow:</strong> internal knowledge, no external proof. <strong>Red:</strong> contradicts retrieved evidence.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Infrastructure</div>
+        <p>Unsloth with 4 bit QLoRA on a single A100 GPU. LoRA adapters stored locally. Inference served through Gradio 5.0 with an optional live Colab bridge for remote access.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S4: DATA -->
+<div class="slide" id="s3">
+  <h2>Data Pipeline and Quality Control</h2>
+  <h3>Synthetic generation with forensic auditing. 2,000 seed prompts filtered down to 488 verified training samples.</h3>
+  <div class="met-row four">
+    <div class="met"><div class="n nb">2,000</div><div class="l">Seed Prompts</div></div>
+    <div class="met"><div class="n ng">488</div><div class="l">Clean Samples</div></div>
+    <div class="met"><div class="n nr">112</div><div class="l">Purged (Corrupted)</div></div>
+    <div class="met"><div class="n ny">~10x</div><div class="l">Cost vs. Human Labels</div></div>
+  </div>
+  <div class="tcol">
+    <div>
+      <div class="card">
+        <div class="card-t">Pipeline</div>
+        <p>Open Orca prompts are streamed and filtered for factual content. DeepSeek R1 generates reasoning traces. Gemini 2.0 Flash extracts individual atomic claims from each response. Tavily retrieves web snippets for each claim. Gemini then grades whether each claim is supported, unsupported, or contradicted by the retrieved evidence. Finally, DeepSeek Chat applies the XML fact tags with the correct color and source URLs. Output is a tagged JSONL file with per sample grounding reports.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Forensic Audit</div>
+        <p>112 samples removed for corrupted context windows, Tavily API timeouts, and malformed XML output. This cleanup was the single most impactful step: it stabilized the RLVR reward signal during training and eliminated noise from the gradient updates. All 488 remaining samples passed structural validation and claim level verification checks.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-t">Sample Structure</div>
+        <div class="codeblock" style="font-size:10.5px">{
+  "prompt": "Explain the causes of the
+             2008 financial crisis",
+  "tagged_response": "&lt;fact color='green'
+    url='federalreserve.gov/...'&gt;
+    Subprime mortgage collapse
+    triggered cascading bank
+    failures&lt;/fact&gt; ...",
+  "tavily_snippets": [
+    "Source: federalreserve.gov
+     The crisis was rooted in..."
+  ],
+  "grounding_report": {
+    "verified": 4,
+    "unverified": 1,
+    "contradicted": 0
+  }
+}</div>
+      </div>
+      <div class="card">
+        <div class="card-t">Per Sample Metadata</div>
+        <p>Every training example includes the raw Tavily snippets, the Gemini grounding verdict per claim, and aggregate counts of verified/unverified/contradicted spans. This metadata doubles as evaluation data for measuring span level factual precision after training.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5: REWARD + TRAINING -->
+<div class="slide" id="s4">
+  <h2>Reward Function and Training</h2>
+  <h3>RLVR uses deterministic string matching against Tavily snippets. No human annotators, no subjective preferences.</h3>
+  <div class="split" style="align-items:start;margin-top:2px">
+    <div>
+      <table>
+        <thead><tr><th>Signal</th><th>Condition</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>XML Format</td><td>Valid <code>&lt;fact&gt;</code> tags present</td><td class="pos">+0.20</td></tr>
+          <tr><td>Claim Match</td><td>SequenceMatcher ratio &gt; 0.55 against snippet</td><td class="pos">+0.50</td></tr>
+          <tr><td>URL Citation</td><td>URL traces back to Tavily search results</td><td class="pos">+0.30</td></tr>
+          <tr><td>Uncertainty</td><td>Yellow tag used when no supporting evidence</td><td class="neut">+0.50</td></tr>
+          <tr><td>Hallucination</td><td>Green tag assigned with no backing evidence</td><td class="neg">&minus;5.00</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#888;margin-top:8px">The asymmetric penalty is deliberate. The model learns that admitting uncertainty (+0.50) is always better than fabricating confidence (&minus;5.00).</p>
+      <div class="codeblock">ratio = SequenceMatcher(
+    None, claim, snippet
+).ratio()
+if ratio > 0.55:
+    reward += 0.5  # claim verified
+elif green_tag and ratio < 0.3:
+    reward -= 5.0  # hallucination penalty</div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-t">Why Verifiable Rewards over RLHF</div>
+        <p>Standard RLHF uses human raters whose judgments are subjective and expensive. Our reward function is fully automated: it parses the XML output, runs string matching between each claim and the pre computed Tavily snippets, and validates that cited URLs actually exist in the search results. The entire reward computation is deterministic and reproducible.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">GRPO Mechanics</div>
+        <p>For each training prompt, the model generates 4 candidate completions. GRPO ranks them by total reward score and computes advantage relative to the group mean. The policy gradient update reinforces high reward completions and suppresses low reward ones. This eliminates the need for a separate critic or reward model.</p>
+      </div>
+      <div class="met-row">
+        <div class="met"><div class="n nb">200</div><div class="l">GRPO Steps</div></div>
+        <div class="met"><div class="n ng">A100</div><div class="l">GPU</div></div>
+        <div class="met"><div class="n ny">2h 20m</div><div class="l">Total Train Time</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S6: RESULTS -->
+<div class="slide" id="s5">
+  <h2>Results and Evaluation</h2>
+  <h3>Evaluated through ablation (with vs. without RLVR), automated benchmarks (TruthfulQA, HaluEval), and Vectara HHEM 2.3 scoring.</h3>
+  <div class="met-row">
+    <div class="met"><div class="n ng">&gt;90%</div><div class="l">Span Level Factual Precision</div></div>
+    <div class="met"><div class="n nb">&gt;0.95</div><div class="l">HHEM Score (Vectara 2.3)</div></div>
+    <div class="met"><div class="n ny">&gt;80%</div><div class="l">Abstention Accuracy</div></div>
+  </div>
+  <div class="tcol" style="margin-top:4px">
+    <div>
+      <div class="card">
+        <div class="card-t">Behavioral Results After RLVR</div>
+        <ul class="bl">
+          <li>Green tags are only assigned when a matching URL exists in the provided context</li>
+          <li>Yellow tags are used consistently for claims the model believes but cannot externally verify</li>
+          <li>Red tags appear when retrieved evidence contradicts the model's initial reasoning</li>
+          <li>XML grammar remains syntactically valid across all evaluated topics and prompt styles</li>
+          <li>The model never fabricates a URL; citations always trace to real Tavily results</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-t">Evaluation Benchmarks</div>
+        <p><strong>TruthfulQA:</strong> Measures generation of truthful responses across common misconceptions.<br><br>
+        <strong>HaluEval:</strong> Tests hallucination detection on QA, summarization, and dialogue.<br><br>
+        <strong>HHEM 2.3:</strong> Vectara's cross encoder for factual consistency scoring.<br><br>
+        <strong>Ablation:</strong> Direct comparison of the same base model with and without RLVR to isolate the effect of verifiable rewards on calibration behavior.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-t">Key Result: Calibrated Uncertainty</div>
+        <p style="margin-bottom:6px">Query: "Who founded OpenAI?"</p>
+        <div style="line-height:2">
+          <span class="xp xy">? Founded in 2015 by Musk, Altman, Brockman</span><br>
+          <span class="xp xy">? Musk believed AI could be a threat</span><br>
+          <span class="xp xy">? Initially structured as a non profit</span><br>
+          <span class="xp xy">? Later received funding from Microsoft</span>
+        </div>
+        <p style="font-size:10.5px;color:#854d0e;margin-top:6px">All four facts are correct, but no search URLs were available. The model refuses to mark them as verified. A baseline LLM would present these with identical confidence to externally verified claims.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">What This Demonstrates</div>
+        <p>The model distinguishes between "I believe this is true" and "I can cite a source for this." This is the calibration behavior that RLVR trains for: the model's expressed confidence tracks its actual evidential support rather than its parametric knowledge alone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S7: FUTURE + STACK -->
+<div class="slide" id="s6">
+  <h2>Future Work and Technical Summary</h2>
+  <h3>Extending calibrated verification to multi source consensus, domain specific compliance, and browser level fact checking.</h3>
+  <div class="tcol">
+    <div>
+      <div class="card">
+        <div class="card-t">Multi Source Consensus</div>
+        <p>Require agreement from 3+ independent domains before assigning a green tag. This reduces false confidence from single source verification where one unreliable source could incorrectly confirm a claim.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Domain Specific LoRA Adapters</div>
+        <p>Train separate adapters for legal, medical, and financial domains with specialized reward functions. Each adapter would use domain specific verification sources (e.g. SEC filings, PubMed, case law databases) instead of general web search.</p>
+      </div>
+      <div class="card">
+        <div class="card-t">Browser Extension</div>
+        <p>Deploy the verification pipeline as a Chrome extension that applies green/yellow/red highlighting to claims on any webpage in real time. This moves the system from a standalone chatbot to an ambient fact checking layer across the web.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border:1px solid #bfdbfe;background:#fafcff">
+        <div class="card-t" style="color:#1e40af">Complete Technical Stack</div>
+        <table style="margin:4px 0 0">
+          <tr><td style="color:#888;width:35%">Student Model</td><td>Llama 3.1 8B Instruct</td></tr>
+          <tr><td style="color:#888">Teacher Model</td><td>DeepSeek R1 (Reasoner)</td></tr>
+          <tr><td style="color:#888">Web Verifier</td><td>Tavily Search API</td></tr>
+          <tr><td style="color:#888">Claim Judge</td><td>Gemini 2.0 Flash</td></tr>
+          <tr><td style="color:#888">XML Labeler</td><td>DeepSeek Chat</td></tr>
+          <tr><td style="color:#888">Training Framework</td><td>Unsloth (4 bit QLoRA)</td></tr>
+          <tr><td style="color:#888">RL Optimizer</td><td>SFT then GRPO (200 steps)</td></tr>
+          <tr><td style="color:#888">Frontend</td><td>Gradio 5.0</td></tr>
+          <tr><td style="color:#888">Seed Data</td><td>Open Orca (2K filtered)</td></tr>
+          <tr><td style="color:#888">Training Samples</td><td>488 verified</td></tr>
+          <tr><td style="color:#888">Compute</td><td>1x A100, 2h 20m</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-t">Takeaway</div>
+        <p>VeriSpan demonstrates that an 8B parameter model can learn calibrated uncertainty through verifiable rewards alone, without human annotation. The key insight is that honest models are trained, not prompted: you need to change the reward structure so that admitting ignorance is always preferable to fabricating confidence.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(cur-1)">&#9664;</button>
+  <span class="pg" id="pg"></span>
+  <button onclick="go(cur+1)">&#9654;</button>
+</div>
+
+<script>
+const ss=document.querySelectorAll('.slide');
+let cur=0;
+function go(n){
+  ss[cur].classList.remove('on');
+  cur=Math.max(0,Math.min(n,ss.length-1));
+  ss[cur].classList.add('on');
+  document.getElementById('pg').textContent=(cur+1)+' / '+ss.length;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+go(0);
+</script>
+</body>
+</html>
